@@ -1,3 +1,5 @@
+from flask import Response
+from prometheus_client import Counter, Gauge, generate_latest, CONTENT_TYPE_LATEST
 import json
 import logging
 from itertools import count
@@ -61,3 +63,35 @@ def delete_task(task_id):
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000)
+
+# Prometheus metrics
+REQUEST_COUNT = Counter(
+    "task_manager_http_requests_total",
+    "Total number of HTTP requests",
+    ["method", "endpoint", "status"]
+)
+
+TASKS_IN_MEMORY = Gauge(
+    "task_manager_tasks_in_memory",
+    "Number of tasks currently stored in memory"
+)
+
+@app.after_request
+def record_metrics(response):
+    REQUEST_COUNT.labels(
+        request.method,
+        request.endpoint or "unknown",
+        str(response.status_code)
+    ).inc()
+
+    TASKS_IN_MEMORY.set(len(tasks))
+
+    return response
+
+
+@app.route("/metrics")
+def metrics():
+    return Response(
+        generate_latest(),
+        mimetype=CONTENT_TYPE_LATEST
+    )

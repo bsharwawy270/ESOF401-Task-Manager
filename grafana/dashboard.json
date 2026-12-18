@@ -1,0 +1,238 @@
+﻿{
+    "apiVersion":  "dashboard.grafana.app/v2",
+    "kind":  "Dashboard",
+    "metadata":  {
+                     "name":  "ad7552f",
+                     "namespace":  "default",
+                     "uid":  "2274d8e7-9119-44e1-9d10-1608dff59aa6",
+                     "resourceVersion":  "1797613736466989",
+                     "generation":  1,
+                     "creationTimestamp":  "2026-12-18T17:08:56Z",
+                     "labels":  {
+                                    "grafana.app/deprecatedInternalID":  "3770172025274368"
+                                },
+                     "annotations":  {
+                                         "grafana.app/createdBy":  "user:cg7kurlfoqeiob",
+                                         "grafana.app/saved-from-ui":  "Grafana v13.4.0 (e360c799ed)",
+                                         "grafana.app/updatedBy":  "user:cg7kurlfoqeiob"
+                                     }
+                 },
+    "spec":  {
+                 "annotations":  [
+                                     {
+                                         "kind":  "AnnotationQuery",
+                                         "spec":  {
+                                                      "query":  {
+                                                                    "kind":  "DataQuery",
+                                                                    "group":  "grafana",
+                                                                    "version":  "v0",
+                                                                    "datasource":  {
+                                                                                       "name":  "-- Grafana --"
+                                                                                   },
+                                                                    "spec":  {
+
+                                                                             }
+                                                                },
+                                                      "enable":  true,
+                                                      "hide":  true,
+                                                      "iconColor":  "rgba(0, 211, 255, 1)",
+                                                      "name":  "Annotations \u0026 Alerts",
+                                                      "builtIn":  true
+                                                  }
+                                     }
+                                 ],
+                 "cursorSync":  "Off",
+                 "description":  "ESOF401 Task Manager Monitoring Dashboard",
+                 "editable":  true,
+                 "elements":  {
+                                  "panel-1":  {
+                                                  "kind":  "Panel",
+                                                  "spec":  {
+                                                               "id":  1,
+                                                               "title":  "ESOF401 Task Manager Monitoring Dashboard",
+                                                               "description":  "",
+                                                               "links":  [
+
+                                                                         ],
+                                                               "data":  {
+                                                                            "kind":  "QueryGroup",
+                                                                            "spec":  {
+                                                                                         "queries":  [
+                                                                                                         {
+                                                                                                             "kind":  "PanelQuery",
+                                                                                                             "spec":  {
+                                                                                                                          "query":  {
+                                                                                                                                        "kind":  "DataQuery",
+                                                                                                                                        "group":  "prometheus",
+                                                                                                                                        "version":  "v0",
+                                                                                                                                        "datasource":  {
+                                                                                                                                                           "name":  "bg7nsj40cg6bka"
+                                                                                                                                                       },
+                                                                                                                                        "spec":  {
+                                                                                                                                                     "editorMode":  "code",
+                                                                                                                                                     "expr":  "sum(rate(task_manager_http_requests_total[1m]))",
+                                                                                                                                                     "legendFormat":  "__auto",
+                                                                                                                                                     "range":  true
+                                                                                                                                                 }
+                                                                                                                                    },
+                                                                                                                          "refId":  "A",
+                                                                                                                          "hidden":  false
+                                                                                                                      }
+                                                                                                         }
+                                                                                                     ],
+                                                                                         "transformations":  [
+
+                                                                                                             ],
+                                                                                         "queryOptions":  {
+
+                                                                                                          }
+                                                                                     }
+                                                                        },
+                                                               "vizConfig":  {
+                                                                                 "kind":  "VizConfig",
+                                                                                 "group":  "timeseries",
+                                                                                 "version":  "13.4.0",
+                                                                                 "spec":  {
+                                                                                              "options":  {
+                                                                                                              "legend":  {
+                                                                                                                             "calcs":  [
+
+                                                                                                                                       ],
+                                                                                                                             "displayMode":  "list",
+                                                                                                                             "placement":  "bottom",
+                                                                                                                             "showLegend":  true
+                                                                                                                         },
+                                                                                                              "tooltip":  {
+                                                                                                                              "hideZeros":  false,
+                                                                                                                              "mode":  "single",
+                                                                                                                              "sort":  "none"
+                                                                                                                          }
+                                                                                                          },
+                                                                                              "fieldConfig":  {
+                                                                                                                  "defaults":  {
+                                                                                                                                   "thresholds":  {
+                                                                                                                                                      "mode":  "absolute",
+                                                                                                                                                      "steps":  [
+                                                                                                                                                                    {
+                                                                                                                                                                        "value":  0,
+                                                                                                                                                                        "color":  "green"
+                                                                                                                                                                    },
+                                                                                                                                                                    {
+                                                                                                                                                                        "value":  80,
+                                                                                                                                                                        "color":  "red"
+                                                                                                                                                                    }
+                                                                                                                                                                ]
+                                                                                                                                                  },
+                                                                                                                                   "color":  {
+                                                                                                                                                 "mode":  "palette-classic"
+                                                                                                                                             },
+                                                                                                                                   "custom":  {
+                                                                                                                                                  "axisBorderShow":  false,
+                                                                                                                                                  "axisCenteredZero":  false,
+                                                                                                                                                  "axisColorMode":  "text",
+                                                                                                                                                  "axisLabel":  "",
+                                                                                                                                                  "axisPlacement":  "auto",
+                                                                                                                                                  "barAlignment":  0,
+                                                                                                                                                  "barWidthFactor":  0.6,
+                                                                                                                                                  "drawStyle":  "line",
+                                                                                                                                                  "fillOpacity":  0,
+                                                                                                                                                  "gradientMode":  "none",
+                                                                                                                                                  "hideFrom":  {
+                                                                                                                                                                   "legend":  false,
+                                                                                                                                                                   "tooltip":  false,
+                                                                                                                                                                   "viz":  false
+                                                                                                                                                               },
+                                                                                                                                                  "insertNulls":  false,
+                                                                                                                                                  "lineInterpolation":  "linear",
+                                                                                                                                                  "lineWidth":  1,
+                                                                                                                                                  "pointSize":  5,
+                                                                                                                                                  "scaleDistribution":  {
+                                                                                                                                                                            "type":  "linear"
+                                                                                                                                                                        },
+                                                                                                                                                  "showPoints":  "auto",
+                                                                                                                                                  "showValues":  false,
+                                                                                                                                                  "spanNulls":  false,
+                                                                                                                                                  "stacking":  {
+                                                                                                                                                                   "group":  "A",
+                                                                                                                                                                   "mode":  "none"
+                                                                                                                                                               },
+                                                                                                                                                  "thresholdsStyle":  {
+                                                                                                                                                                          "mode":  "off"
+                                                                                                                                                                      }
+                                                                                                                                              }
+                                                                                                                               },
+                                                                                                                  "overrides":  [
+
+                                                                                                                                ]
+                                                                                                              }
+                                                                                          }
+                                                                             }
+                                                           }
+                                              }
+                              },
+                 "layout":  {
+                                "kind":  "AutoGridLayout",
+                                "spec":  {
+                                             "maxColumnCount":  3,
+                                             "columnWidthMode":  "standard",
+                                             "rowHeightMode":  "standard",
+                                             "items":  [
+                                                           {
+                                                               "kind":  "AutoGridLayoutItem",
+                                                               "spec":  {
+                                                                            "element":  {
+                                                                                            "kind":  "ElementReference",
+                                                                                            "name":  "panel-1"
+                                                                                        }
+                                                                        }
+                                                           }
+                                                       ]
+                                         }
+                            },
+                 "links":  [
+
+                           ],
+                 "liveNow":  false,
+                 "preload":  false,
+                 "tags":  [
+
+                          ],
+                 "timeSettings":  {
+                                      "timezone":  "browser",
+                                      "from":  "now-5m",
+                                      "to":  "now",
+                                      "autoRefresh":  "5s",
+                                      "autoRefreshIntervals":  [
+                                                                   "5s",
+                                                                   "10s",
+                                                                   "30s",
+                                                                   "1m",
+                                                                   "5m",
+                                                                   "15m",
+                                                                   "30m",
+                                                                   "1h",
+                                                                   "2h",
+                                                                   "1d"
+                                                               ],
+                                      "hideTimepicker":  false,
+                                      "fiscalYearStartMonth":  0
+                                  },
+                 "title":  "ESOF401 Task Manager Monitoring Dashboard",
+                 "variables":  [
+
+                               ],
+                 "preferences":  {
+                                     "layout":  {
+                                                    "kind":  "AutoGridLayout",
+                                                    "spec":  {
+                                                                 "maxColumnCount":  3,
+                                                                 "columnWidthMode":  "standard",
+                                                                 "rowHeightMode":  "standard",
+                                                                 "items":  [
+
+                                                                           ]
+                                                             }
+                                                }
+                                 }
+             }
+}
